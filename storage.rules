@@ -1,0 +1,21 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Avatar yükleme: sadece kullanıcı kendi klasörüne yazabilir
+    match /avatars/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+                   && request.auth.uid == userId
+                   && request.resource.size < 2 * 1024 * 1024   // max 2MB
+                   && request.resource.contentType.matches('image/.*');
+    }
+
+    // Lig logoları ve takım logoları: sadece admin yazar, herkes okur
+    match /assets/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth.token.role == 'admin';
+    }
+
+  }
+}

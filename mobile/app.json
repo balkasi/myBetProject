@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Skorio",
+    "slug": "skorio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.skorio.app"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.skorio.app"
+    }
+  }
+}

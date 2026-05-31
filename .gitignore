@@ -1,0 +1,23 @@
+# Bağımlılıklar
+node_modules/
+functions/node_modules/
+functions/lib/
+
+# Derleme çıktısı
+functions/lib/
+
+# Ortam değişkenleri — asla commit'leme
+.env
+.env.local
+.secret.local
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# IDE
+.vscode/
+.idea/
+*.DS_Store
